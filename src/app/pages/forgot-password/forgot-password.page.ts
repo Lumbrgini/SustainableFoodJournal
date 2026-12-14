@@ -1,40 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonInput,
-  IonButton,
-  IonText,
-  IonButtons,
-  IonBackButton,
-} from '@ionic/angular';
+import { IonContent } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
   templateUrl: './forgot-password.page.html',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonInput,
-    IonButton,
-    IonText,
-    IonButtons,
-    IonBackButton,
-  ],
+  styleUrl: './forgot-password.page.scss',
+  imports: [ReactiveFormsModule, RouterLink, IonContent],
 })
 export class ForgotPasswordPage {
   private authService = inject(AuthService);
@@ -48,7 +23,7 @@ export class ForgotPasswordPage {
   });
 
   async submit() {
-    if (this.form.invalid) return;
+    if (this.form.invalid || this.loading() || this.sent()) return;
     this.loading.set(true);
     this.error.set(null);
     try {

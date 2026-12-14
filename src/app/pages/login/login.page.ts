@@ -1,42 +1,21 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { NavController } from '@ionic/angular';
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonInput,
-  IonButton,
-  IonText,
-} from '@ionic/angular';
+import { IonContent, NavController } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   templateUrl: './login.page.html',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonInput,
-    IonButton,
-    IonText,
-  ],
+  styleUrl: './login.page.scss',
+  imports: [ReactiveFormsModule, RouterLink, IonContent],
 })
 export class LoginPage {
   private authService = inject(AuthService);
   private navCtrl = inject(NavController);
 
+  passwordVisible = signal(false);
   loading = signal(false);
   error = signal<string | null>(null);
 

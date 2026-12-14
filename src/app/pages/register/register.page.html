@@ -1,39 +1,48 @@
-<ion-header>
-  <ion-toolbar><ion-title>Sign up</ion-title></ion-toolbar>
-</ion-header>
-
-<ion-content class="ion-padding">
+﻿<ion-content>
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <ion-list>
-      <ion-item>
-        <ion-input label="Name" labelPlacement="floating" formControlName="name" />
-      </ion-item>
-      <ion-item>
-        <ion-input label="Email" labelPlacement="floating" type="email" formControlName="email" />
-      </ion-item>
-      <ion-item>
-        <ion-input label="Password" labelPlacement="floating" type="password" formControlName="password"
-                   helperText="At least 6 characters" />
-      </ion-item>
-      <ion-item>
-        <ion-input label="Confirm password" labelPlacement="floating" type="password"
-                   formControlName="confirmPassword" />
-      </ion-item>
-    </ion-list>
-
+    <header>
+      <h1>Create your account</h1>
+      <p>Let’s start with a few details about you.</p>
+    </header>
+    <label>Name
+      <input formControlName="name" autocomplete="name" placeholder="Enter your full name" />
+    </label>
+    <div class="details">
+      <label>Gender
+        <select formControlName="gender" required>
+          <option value="" disabled>Select gender</option>
+          @for (gender of genders; track gender) {
+            <option [value]="gender">{{ gender }}</option>
+          }
+        </select>
+      </label>
+      <label>Age
+        <input formControlName="age" type="number" inputmode="numeric" min="1" placeholder="e.g. 25" />
+      </label>
+    </div>
+    <label>Email
+      <input formControlName="email" type="email" autocomplete="email" placeholder="you@example.com" />
+    </label>
+    @for (field of passwordFields; track field.key) {
+      <div>
+        <label [for]="field.key">{{ field.label }}</label>
+        <div class="password">
+          <input [id]="field.key" [formControlName]="field.key" autocomplete="new-password"
+                 [type]="field.visible() ? 'text' : 'password'" [placeholder]="field.placeholder" />
+          <button type="button" [attr.aria-controls]="field.key" (click)="field.visible.set(!field.visible())">
+            {{ field.visible() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+    }
+    <small>Use at least 8 characters for your password.</small>
     @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) {
-      <ion-text color="danger"><p>Passwords do not match</p></ion-text>
+      <p role="alert">Passwords do not match</p>
     }
-
     @if (error()) {
-      <ion-text color="danger"><p>{{ error() }}</p></ion-text>
+      <p role="alert">{{ error() }}</p>
     }
-
-    <ion-button expand="block" type="submit" [disabled]="form.invalid || loading()">
-      Create account
-    </ion-button>
-    <ion-button expand="block" fill="clear" routerLink="/login">
-      Already have an account? Log in
-    </ion-button>
+    <button type="submit" [disabled]="form.invalid || loading()">Create account</button>
+    <p>Already have an account? <a routerLink="/login">Login</a></p>
   </form>
 </ion-content>

@@ -1,23 +1,31 @@
-<ion-header
-  ><ion-toolbar><ion-title>Login</ion-title></ion-toolbar></ion-header
->
-<ion-content class="ion-padding">
+﻿<ion-content>
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <ion-list>
-      <ion-item>
-        <ion-input label="E-Mail" labelPlacement="floating" type="email" formControlName="email" />
-      </ion-item>
-      <ion-item>
-        <ion-input label="Passwort" labelPlacement="floating" type="password" formControlName="password" />
-      </ion-item>
-    </ion-list>
+    <header>
+      <h1>Welcome back</h1>
+      <p>Enter your details to log in to your account.</p>
+    </header>
 
-    @if (error()) { <ion-text color="danger"><p>{{ error() }}</p></ion-text> }
+    <label>
+      Email
+      <input formControlName="email" type="email" autocomplete="username" placeholder="you@example.com" />
+    </label>
 
-    <ion-button expand="block" type="submit" [disabled]="form.invalid || loading()"> Login </ion-button>
-    <ion-button expand="block" fill="clear" size="small" routerLink="/forgot-password" routerDirection="forward">
-      Forgot password?
-    </ion-button>
-    <ion-button expand="block" fill="clear" routerLink="/register">Registrate</ion-button>
+    <div>
+      <label for="login-password">Password</label>
+      <div class="password">
+        <input id="login-password" formControlName="password" autocomplete="current-password"
+               [type]="passwordVisible() ? 'text' : 'password'" placeholder="Enter your password" />
+        <button type="button" aria-controls="login-password" (click)="passwordVisible.set(!passwordVisible())">
+          {{ passwordVisible() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+    </div>
+
+    <a class="forgot" routerLink="/forgot-password">Forgot password?</a>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="form.invalid || loading()">Login</button>
+    <p>Don’t have an account? <a routerLink="/register">Create account</a></p>
   </form>
 </ion-content>

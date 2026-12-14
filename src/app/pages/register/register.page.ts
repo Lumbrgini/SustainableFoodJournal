@@ -1,18 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { sendEmailVerification } from 'firebase/auth';
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonInput,
-  IonButton,
-  IonText,
-} from '@ionic/angular';
+import { IonContent } from '@ionic/angular';
 import { AuthService } from '../../core/auth.service';
 
 // проверка: password === confirmPassword
@@ -23,23 +12,18 @@ const passwordsMatch = (group: AbstractControl): ValidationErrors | null =>
   selector: 'app-register',
   standalone: true,
   templateUrl: './register.page.html',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonInput,
-    IonButton,
-    IonText,
-  ],
+  styleUrl: './register.page.scss',
+  imports: [ReactiveFormsModule, RouterLink, IonContent],
 })
 export class RegisterPage {
   private authService = inject(AuthService);
   private router = inject(Router);
+
+  readonly genders = ['Man', 'Woman', 'Diverse'];
+  readonly passwordFields = [
+    { key: 'password', label: 'Password', placeholder: 'Create a password', visible: signal(false) },
+    { key: 'confirmPassword', label: 'Repeat password', placeholder: 'Re-enter your password', visible: signal(false) },
+  ];
 
   loading = signal(false);
   error = signal<string | null>(null);
@@ -47,8 +31,10 @@ export class RegisterPage {
   form = inject(FormBuilder).nonNullable.group(
     {
       name: ['', [Validators.required]],
+      gender: ['', Validators.required],
+      age: [null as number | null, [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', [Validators.required]],
     },
     { validators: passwordsMatch },
