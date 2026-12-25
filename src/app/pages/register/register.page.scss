@@ -1,0 +1,7 @@
+﻿@use '../auth-form';
+
+.details {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+}

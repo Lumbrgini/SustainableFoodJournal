@@ -1,0 +1,13 @@
+﻿@use '../auth-form';
+
+ion-content {
+  --padding-top: max(var(--ion-safe-area-top, 0px), min(36vh, 100vh - 548px));
+}
+
+form { padding-top: 38px; }
+header { margin-bottom: 14px; }
+
+.forgot {
+  justify-self: center;
+  margin: 0 0 12px;
+}
